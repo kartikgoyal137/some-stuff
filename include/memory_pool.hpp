@@ -1,6 +1,7 @@
 #include "types.hpp"
 
-
+#ifndef MEMPOOL
+#define MEMPOOL
 class Pool {
   alignas(64) Order orders[1000000];
   Order* free_head;
@@ -13,3 +14,5 @@ class Pool {
   void deallocate();
 
 };
+
+#endif
